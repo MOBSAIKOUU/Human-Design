@@ -16,7 +16,7 @@
 - Respect the project's React and vanilla CSS or Tailwind conventions. Keep memory local in existing docs or `.human-design/DESIGN.md`.
 - Research and audit requests stop at findings. Full work requires three distinct previews and selection before production edits. Allow at most three automatic refinement passes.
 - Keep approvals scoped. Never fabricate measurements, browser checks or test results. Never collect personal preferences in the background.
-- Work in this local folder. It has no Git repository or remote. Use file inventories and test evidence as checkpoints.
+- Work in this local folder (Git repository initialized after initial drafting; no remote configured). Use file inventories and test evidence as checkpoints.
 
 ## Review Focus
 

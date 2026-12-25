@@ -1,3 +1,6 @@
 interface:
   display_name: "Human-Design Fundamentals"
   short_description: "Refine React interfaces with local design conventions"
+  default_prompt: "Use $human-design-fundamentals to refine this React UI change with local design conventions."
+policy:
+  allow_implicit_invocation: true

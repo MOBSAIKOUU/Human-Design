@@ -1,15 +1,17 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Returns · Interaction study</title>
 <style>
 body{margin:5vh auto;padding:0 5%;max-width:900px;font:16px/1.5 system-ui;color:#182e33;background:#f3f2eb}
-button{font:inherit;color:inherit;font-weight:600;background:white;border:1px solid #95a5a3;border-radius:6px;padding:10px 14px;cursor:pointer}
+button{font:inherit;color:inherit;font-weight:600;background:white;border:1px solid #6e7e7c;border-radius:6px;padding:10px 14px;cursor:pointer}
 button:hover{background:#e5efe9}
 :focus-visible{outline:3px solid #aa4900;outline-offset:3px}
 [aria-pressed=true],.go,.go:hover{background:#00574c;color:white}
 nav,.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 main{margin:24px 0;background:white;padding:clamp(16px,4vw,40px);border-top:5px solid}
 h1{font-size:24px;margin:0 0 20px}
+h2{font-size:16px;margin:0 0 8px}
+.list{list-style:none;margin:0;padding:0}
 .row{border-top:1px solid #ddd;padding:14px 0;justify-content:space-between}
-.split{display:grid;grid-template-columns:2fr 1fr;gap:24px}
+.split{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px}
 svg{display:block;width:100%;max-height:220px;background:#f7e1cb}
 strong{color:#00574c}
 article{max-width:440px;margin:auto}
@@ -17,39 +19,47 @@ aside{color:#43565a}
 @media(max-width:620px){.split{display:block}}
 </style>
 <p><b>RETURNS &nbsp; / &nbsp; Study 01</b> &nbsp; Approve the damaged mug refund. Sample data only.</p>
-<nav><button onclick="show(0)">A · Queue</button><button onclick="show(1)">B · Evidence</button><button onclick="show(2)">C · Guided</button><button onclick="resetView()">Reset view</button></nav>
+<nav aria-label="Design directions"><button type="button" onclick="show(0,'work')">A · Queue</button><button type="button" onclick="show(1,'work')">B · Evidence</button><button type="button" onclick="show(2,'work')">C · Guided</button><button type="button" onclick="resetView()">Reset view</button></nav>
 <main id="work" tabindex="-1"></main>
 <label><input type=checkbox id=fail> Simulate a failed approval once</label>
 <aside id=note></aside>
 <script>
 let i=0,states=[{},{},{}]
+const work=document.getElementById('work')
+const fail=document.getElementById('fail')
+const note=document.getElementById('note')
 const mug='<b>#417 · Stoneware mug</b>', report='“It arrived with a cracked rim.”', amount='$24.00 to Visa ••42'
-function resetView(){states[i]={};fail.checked=false;show(i)}
-function change(key,value=true){states[i][key]=value;show(i)}
+function resetView(){states[i]={};fail.checked=false;show(i,'work')}
+function change(key,value=true,focusTarget='work'){states[i][key]=value;show(i,focusTarget)}
 function approve(){
  const s=states[i]
  s.error=fail.checked
  s.done=!s.error
  fail.checked=false
- show(i)
+ show(i,s.error?'action':'status')
 }
-function show(index,focus=true){
+function show(index,focusTarget=null){
  i=index
  document.querySelectorAll('nav button').forEach((b,j)=>{if(j<3)b.setAttribute('aria-pressed',j===i)})
- const s=states[i],action=s.done?'<p role=status><strong>✓ Refund approved · '+amount+'</strong></p>':
+ const s=states[i],action=s.done?'<p role=status tabindex="-1"><strong>✓ Refund approved · '+amount+'</strong></p>':
  (s.error?'<p role=alert style="color:#a33210">Connection lost. No refund issued.</p>':'')+
- '<button class=go onclick="approve()">'+(s.error?'Retry':'Approve')+' $24.00 refund</button>'
+ '<button type="button" class=go onclick="approve()">'+(s.error?'Retry':'Approve')+' $24.00 refund</button>'
  const details='<p>'+report+'</p><p>'+amount+'</p>'
  work.innerHTML=[
- '<h1>All returns</h1><p><button aria-pressed="'+!!s.damage+'" onclick="change(\'damage\','+!s.damage+')">'+(s.damage?'Clear damage filter':'Damage only')+'</button></p>'+
- (s.damage?'':'<div class=row>#416 · Linen towel <span>Exchange complete</span></div>')+
- '<div class=row><div>'+mug+' · Damaged'+details+'</div><div>'+action+'</div></div>'+
- (s.damage?'':'<div class=row>#418 · Teapot <span>Awaiting pickup</span></div>'),
- '<div class=split><section><h1>'+report+'</h1><svg viewBox="0 0 300 170" role="img" aria-label="Illustration of cracked mug"><path d="M200 46Q285 44 243 106L196 125" fill="none" stroke="#8e492f" stroke-width="18"/><path fill="#bb633a" d="M70 26H211V120Q210 150 142 150T70 120Z"/><path fill="none" stroke="#422623" stroke-width="4" d="M126 26l17 24-10 8 24 26-4 13"/></svg><p>Damage illustration · Rim crack</p></section><section>'+mug+'<p>'+amount+'</p>'+(s.open?action:'<button onclick="change(\'open\')">Review refund</button>')+'</section></div>',
- '<article>'+mug+(s.step?'<h1>2 / Confirm refund</h1><p>'+amount+'</p>'+action+(s.done?'':' <button onclick="change(\'step\',false)">Back</button>'):'<h1>1 / Review damage</h1>'+details+'<button onclick="change(\'step\')">Continue to refund</button>')+'</article>'
+ '<h1>All returns</h1><p><button type="button" id="filter-btn" aria-pressed="'+!!s.damage+'" onclick="change(\'damage\','+!s.damage+',\'filter\')">'+(s.damage?'Clear damage filter':'Damage only')+'</button></p>'+
+ '<ul class=list>'+
+ (s.damage?'':'<li class=row>#416 · Linen towel <span>Exchange complete</span></li>')+
+ '<li class=row><div>'+mug+' · Damaged'+details+'</div><div>'+action+'</div></li>'+
+ (s.damage?'':'<li class=row>#418 · Teapot <span>Awaiting pickup</span></li>')+
+ '</ul>',
+ '<div class=split><section><h1>'+report+'</h1><svg viewBox="0 0 300 170" role="img" aria-label="Illustration of cracked mug"><path d="M200 46Q285 44 243 106L196 125" fill="none" stroke="#8e492f" stroke-width="18"/><path fill="#bb633a" d="M70 26H211V120Q210 150 142 150T70 120Z"/><path fill="none" stroke="#422623" stroke-width="4" d="M126 26l17 24-10 8 24 26-4 13"/></svg><p>Damage illustration · Rim crack</p></section><section><h2>#417 · Stoneware mug</h2><p>'+amount+'</p>'+(s.open?action:'<button type="button" onclick="change(\'open\',true,\'action\')">Review refund</button>')+'</section></div>',
+ '<article>'+(s.step?'<h1>2 / Confirm refund</h1><p>'+mug+'</p><p>'+amount+'</p>'+action+(s.done?'':' <button type="button" onclick="change(\'step\',false,\'work\')">Back</button>'):'<h1>1 / Review damage</h1><p>'+mug+'</p>'+details+'<button type="button" onclick="change(\'step\',true,\'work\')">Continue to refund</button>')+'</article>'
  ][i]
  note.innerHTML='<p>'+['Filter or approve in place. Compact rows keep nearby returns visible but leave little room for evidence.','Inspect the crack beside the payment details. The extra review click costs time on obvious cases.','Review one claim at a time. Back preserves the claim, but you lose the queue overview.'][i]+'</p>'
- if(focus)work.focus()
+ if(focusTarget==='work'){work.focus()}
+ else if(focusTarget==='filter'){const el=document.getElementById('filter-btn');if(el)el.focus()}
+ else if(focusTarget==='action'){const el=work.querySelector('.go');if(el)el.focus()}
+ else if(focusTarget==='status'){const el=work.querySelector('[role=status]');if(el)el.focus();else work.focus()}
 }
-show(0,false)
+show(0,null)
 </script></html>
