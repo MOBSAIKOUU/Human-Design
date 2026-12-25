@@ -1,0 +1,45 @@
+{
+  "kind": "movement",
+  "title": "New Typography — asymmetric composition",
+  "sources": [
+    {
+      "id": "museum",
+      "location": "https://www.moma.org/calendar/exhibitions/1013",
+      "date": "2026-12-23",
+      "viewport": null,
+      "state": "exhibition description",
+      "element": "organization of type and illustration",
+      "method": "curatorial-text",
+      "evidence": "MoMA describes asymmetric placement of blocks of text and illustration across a field in Central European graphic design."
+    }
+  ],
+  "findings": [
+    {
+      "id": "arrange",
+      "property": "composition",
+      "label": "observed",
+      "value": "asymmetric grouping of type and image",
+      "supports": [
+        "museum"
+      ],
+      "rationale": "Documented by the exhibition. No single poster was measured."
+    },
+    {
+      "id": "adapt",
+      "property": "intake.layout",
+      "label": "recommended",
+      "value": {
+        "wide": "minmax(0, 2fr) minmax(0, 1fr)",
+        "narrow": "single column",
+        "order": [
+          "task",
+          "supporting example"
+        ]
+      },
+      "supports": [
+        "arrange"
+      ],
+      "rationale": "Use the larger region for the intake form. Keep help adjacent without creating a second primary action. Test reading order, zoom and long labels. The ratio is an original proposal."
+    }
+  ]
+}

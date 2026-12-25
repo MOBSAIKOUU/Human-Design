@@ -1,0 +1,6 @@
+interface:
+  display_name: "Human-Design"
+  short_description: "Design and audit React apps using real references"
+  default_prompt: "Use $human-design to compare design directions for my web application."
+policy:
+  allow_implicit_invocation: false

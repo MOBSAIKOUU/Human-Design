@@ -1,0 +1,71 @@
+{
+  "kind": "product",
+  "title": "GitHub Issues — searching a repository queue",
+  "sources": [
+    {
+      "id": "queue",
+      "location": "https://github.com/react/react/issues",
+      "date": "2026-12-23",
+      "viewport": null,
+      "state": "public open issue list",
+      "element": "search controls and issue rows",
+      "method": "page-text",
+      "evidence": "The issues page exposes a query with the open-state filter, a reset action, author and label filters, sorting and two density choices. Text inspection only."
+    }
+  ],
+  "findings": [
+    {
+      "id": "controls",
+      "property": "filter visibility",
+      "label": "observed",
+      "value": [
+        "query",
+        "clear",
+        "open state",
+        "labels",
+        "assignees"
+      ],
+      "supports": [
+        "queue"
+      ],
+      "rationale": "These controls appear with the same results list."
+    },
+    {
+      "id": "density",
+      "property": "row height",
+      "label": "unknown",
+      "value": null,
+      "supports": [
+        "queue"
+      ],
+      "rationale": "Density options are exposed but their computed dimensions and selected state were not inspected."
+    },
+    {
+      "id": "hyp",
+      "property": "queue orientation",
+      "label": "inferred",
+      "value": "Visible filter context may reduce confusion when returning to a list.",
+      "supports": [
+        "controls"
+      ],
+      "rationale": "Compare whether returning users can explain missing rows."
+    },
+    {
+      "id": "adapt",
+      "property": "inventory.filters",
+      "label": "recommended",
+      "value": {
+        "visible": [
+          "site",
+          "availability"
+        ],
+        "reset": "Clear filters",
+        "emptyAction": "Show all items"
+      },
+      "supports": [
+        "hyp"
+      ],
+      "rationale": "Display only filters that explain the current inventory set. Confirm users can recover from zero matches."
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "kind": "component",
+  "title": "GOV.UK — grouping form errors",
+  "sources": [
+    {
+      "id": "docs",
+      "location": "https://design-system.service.gov.uk/components/error-summary/",
+      "date": "2026-12-23",
+      "viewport": null,
+      "state": "validation failure",
+      "element": "error summary links",
+      "method": "documentation",
+      "evidence": "The multi-field date example links the error to the year input when the year is missing."
+    },
+    {
+      "id": "sass",
+      "location": "https://raw.githubusercontent.com/alphagov/govuk-frontend/main/packages/govuk-frontend/src/govuk/components/error-summary/_mixin.scss",
+      "date": "2026-12-23",
+      "viewport": null,
+      "state": "default",
+      "element": "error summary container",
+      "method": "source",
+      "evidence": "The retrieved Sass snapshot selects responsive padding step 4 and bottom margin step 8. Main can change."
+    },
+    {
+      "id": "scale",
+      "location": "https://design-system.service.gov.uk/styles/spacing/",
+      "date": "2026-12-23",
+      "viewport": null,
+      "state": "responsive scale",
+      "element": "steps 4 and 8",
+      "method": "documentation",
+      "evidence": "The small and large screen columns define separate values for both steps."
+    }
+  ],
+  "findings": [
+    {
+      "id": "anchor",
+      "property": "error target",
+      "label": "observed",
+      "value": "invalid subfield",
+      "supports": [
+        "docs"
+      ],
+      "rationale": "The link target identifies the missing year."
+    },
+    {
+      "id": "steps",
+      "property": "declared padding and bottom margin",
+      "label": "observed",
+      "value": {
+        "small": {
+          "padding": "15px",
+          "marginBottom": "30px"
+        },
+        "large": {
+          "padding": "20px",
+          "marginBottom": "50px"
+        }
+      },
+      "supports": [
+        "sass",
+        "scale"
+      ],
+      "rationale": "Mapped declared Sass steps through the published responsive scale. No computed browser values were captured."
+    },
+    {
+      "id": "group",
+      "property": "grouping",
+      "label": "inferred",
+      "value": "Space between groups can exceed space inside a group.",
+      "supports": [
+        "steps"
+      ],
+      "rationale": "Check that errors read together and remain distinct from the form."
+    },
+    {
+      "id": "proposal",
+      "property": "validation.summary",
+      "label": "recommended",
+      "value": {
+        "focus": "summary on failed submit",
+        "link": "first invalid part",
+        "padding": "1rem",
+        "marginBlockEnd": "2rem"
+      },
+      "supports": [
+        "anchor",
+        "group"
+      ],
+      "rationale": "Starting settings for long application forms. Map to local tokens. Tab to each field and check the sticky header does not obscure focus."
+    }
+  ]
+}

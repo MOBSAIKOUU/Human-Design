@@ -1,0 +1,48 @@
+{
+  "kind": "component",
+  "title": "Illustrative example only — heading and subtitle",
+  "sources": [
+    {
+      "id": "crop",
+      "location": "fictional supplied crop",
+      "date": "2026-12-23",
+      "viewport": null,
+      "state": "rest",
+      "element": "heading group",
+      "method": "screenshot",
+      "evidence": "Dark heading above a quieter line. Zoom and viewport not supplied."
+    }
+  ],
+  "findings": [
+    {
+      "id": "size",
+      "property": "font-size",
+      "label": "unknown",
+      "value": null,
+      "supports": [
+        "crop"
+      ],
+      "rationale": "Requires rendered CSS inspection."
+    },
+    {
+      "id": "weight",
+      "property": "visual emphasis",
+      "label": "observed",
+      "value": "heading stronger than subtitle",
+      "supports": [
+        "crop"
+      ],
+      "rationale": "The two lines have different visual prominence."
+    },
+    {
+      "id": "start",
+      "property": "heading scale",
+      "label": "recommended",
+      "value": "1.5rem",
+      "supports": [
+        "weight"
+      ],
+      "rationale": "Try the nearest local title token. Test wrapping and contrast with real content."
+    }
+  ]
+}
