@@ -21,6 +21,7 @@ VALID_METHODS = {
     "screenshot",
     "page-text",
     "curatorial-text",
+    "unavailable",
 }
 CSS_VALUE = re.compile(
     r"\d(?:px|r?em|r?lh|pt|p[ci]|mm|cm|in|[sld]?v[hw]|ch|ex|fr|ms|s)\b"
@@ -299,6 +300,23 @@ class Profiles(unittest.TestCase):
         del missing_key["sources"][0]["date"]
         with self.assertRaisesRegex(ValueError, "missing source date"):
             validate(missing_key)
+
+        # 'unavailable' allowed for blocked sources, cannot prove CSS or measured values
+        blocked = copy.deepcopy(base)
+        blocked["sources"][0]["method"] = "unavailable"
+        blocked["findings"] = [blocked["findings"][0]]
+        validate(blocked)
+        blocked["findings"][0].update(label="observed", value="24px")
+        with self.assertRaisesRegex(ValueError, "CSS"):
+            validate(blocked)
+        blocked["findings"][0].update(label="measured", value="24px")
+        with self.assertRaisesRegex(ValueError, "rendered evidence"):
+            validate(blocked)
+
+    def test_methods_documented_in_research(self):
+        research = (DIRECTOR / "references" / "research.md").read_text()
+        for method in sorted(VALID_METHODS):
+            self.assertIn(f"`{method}`", research, f"method missing from research.md: {method}")
 
 
 if __name__ == "__main__":

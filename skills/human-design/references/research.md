@@ -15,7 +15,7 @@ Return a short interpretation for a designer and a reusable JSON profile followi
 
 Set kind to product, component or movement. Include a meaningful title. Replace every illustrative field when copying the template.
 
-- Each source has a unique id, location, ISO date of inspection, viewport or null, state, element, method and evidence. State which details are unavailable. For private blocked links use a safe alias. Use a distinct ID for each viewport or state.
+- Each source has a unique id, location, ISO date of inspection, viewport or null, state, element, method and evidence. Use one of `computed-style`, `geometry`, `source`, `documentation`, `screenshot`, `page-text`, `curatorial-text`, or `unavailable` for `method` (use `unavailable` for blocked or inaccessible links, and record description-only or missing details in `state` and `evidence`). State which details are unavailable. For private blocked links use a safe alias. Use a distinct ID for each viewport or state.
 - Each finding has a unique id, property, label, value with units where applicable, supports (source or earlier finding IDs) and rationale. Reference earlier entries so the evidence chain can be followed. For unsupported claims cite the limited source and explain the gap.
 - Use these labels literally. Keep recommendation values separate from the source's settings.
 
